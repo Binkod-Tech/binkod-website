@@ -156,10 +156,11 @@
         <p class="lead">
           This page describes the Android app <strong>Device Matrix: System
           Info</strong>. It explains what the app reads, what stays on the
-          phone, the Google services involved, the optional Remove Ads purchase,
-          refunds, and the terms that apply to the app.
+          phone, the optional Public IP lookup, the automatic update check, the
+          Google services involved, the optional Remove Ads purchase, refunds,
+          and the terms that apply to the app.
         </p>
-        <p class="note">Last updated: November 2026</p>
+        <p class="note">Last updated December 2026</p>
       </div>
     </section>
 
@@ -171,9 +172,11 @@
             <li><a href="#introduction">Introduction</a></li>
             <li><a href="#what-the-app-reads">What the app reads</a></li>
             <li><a href="#stays-on-phone">What stays on your phone</a></li>
+            <li><a href="#public-ip">Public IP lookup (optional)</a></li>
+            <li><a href="#update-check">Automatic update check</a></li>
             <li><a href="#your-controls">Your controls and exports</a></li>
             <li><a href="#permissions">Permissions</a></li>
-            <li><a href="#advertising">Advertising and third-party services</a></li>
+            <li><a href="#advertising">Advertising and your choices</a></li>
             <li><a href="#purchases">Remove Ads purchase</a></li>
             <li><a href="#refund">Refunds</a></li>
             <li><a href="#terms">Terms of Service</a></li>
@@ -193,8 +196,9 @@
                 <h2>Introduction</h2>
               </div>
               <div class="legal-card__body">
-                <p>Device Matrix: System Info is a local device-information application for Android. It reads information that Android exposes about the phone and presents it on the phone. There is no Device Matrix account, no application backend, no cloud storage for your readings, and no analytics or crash-reporting service in the app.</p>
+                <p>Device Matrix: System Info is a local device-information application for Android. It reads information that Android exposes about the phone and presents it on the phone. There is no Device Matrix account, no application backend run by the developer, and no cloud storage for your readings. Your readings stay on the phone and are not sent to the developer. There is no analytics or crash-reporting service in the app, and the app does not sell your personal data.</p>
                 <p>Google AdMob serves advertising, and Google Play handles the optional Remove Ads purchase and payment. Google may process data for advertising as described below. Where the law requires a choice, Google's consent form asks before an ad is requested.</p>
+                <p>Two further network features are limited: the optional <a href="#public-ip">Public IP lookup</a> contacts ipdata.free only after you explicitly allow it, and the <a href="#update-check">automatic update check</a> downloads a small static version file from app.binkod.in. Both are described below.</p>
               </div>
             </section>
 
@@ -213,7 +217,7 @@
                   <li><strong>Memory and storage:</strong> total, used and available RAM, low-memory and swap details where reported, internal capacity, used and free space, and app or media breakdowns where Usage Access allows.</li>
                   <li><strong>Battery and thermal:</strong> charge level, charging state, current, voltage, power, temperature, technology, capacity, cycle count, battery-saver state and thermal status where reported.</li>
                   <li><strong>Display, camera and sensors:</strong> resolution, density, refresh rate, HDR support and display modes; camera and lens characteristics reported by Android; and a searchable sensor list with live values where supported.</li>
-                  <li><strong>Network and connectivity:</strong> active connection type, metered, VPN, Data Saver and airplane-mode state, operator and roaming state, Private DNS, IP and Wi-Fi link details, data-usage totals, and Bluetooth or NFC state where available.</li>
+                  <li><strong>Network and connectivity:</strong> active connection type, mobile network type where Android allows it, metered, VPN, Data Saver and airplane-mode state, operator and roaming state, Private DNS, IP and Wi-Fi link details, data-usage totals, and Bluetooth or NFC state where available.</li>
                   <li><strong>Apps and checks:</strong> launcher-app information, sizes, screen time and permission analysis where Usage Access is granted, and the results of the hardware checks you choose to run.</li>
                 </ul>
                 <p>When Android or the manufacturer does not expose a value, the app shows <strong>&ldquo;Not available on this device&rdquo;</strong> instead of guessing. Some values, such as device age and battery health, are estimates and are labelled as such. The Home health score is a local summary of the checks the phone can report; it is not a diagnosis or a safety assessment.</p>
@@ -229,10 +233,40 @@
                 <h2>What stays on your phone</h2>
               </div>
               <div class="legal-card__body">
-                <p>Settings, theme, accent, unit choices, dashboard layout, saved hardware-test results, report previews and widget preferences are stored in the app's private storage on the phone. Clearing the app's data or uninstalling the app removes them.</p>
+                <p>Settings, theme, accent, unit choices, dashboard layout, saved hardware-test results, report previews, widget preferences, the Public IP consent choice and the saved Public IP response are stored in the app's private storage on the phone. Clearing the app's data or uninstalling the app removes them.</p>
                 <p>If you buy Remove Ads, the app keeps a small local record of the purchase so it can keep ads off when Google Play is temporarily unavailable. The purchase itself remains in your Google Play account. Clearing app data or uninstalling removes the local record.</p>
+                <p>If you allow Public IP lookup, the last successful response is saved in the app's private storage for up to 30 minutes so it can be reused without another request. Withdrawing consent removes it. Public IP lookup can also be withdrawn separately at any time, which removes the saved response.</p>
                 <p>A report or checklist is built on the phone. Text leaves only when you tap Copy, Download or Share, and a PDF or JSON file leaves only through Android's share sheet or a Downloads save. You choose the destination. Review the preview before exporting or sharing.</p>
-                <p>Device Matrix does not operate a server that receives your readings.</p>
+                <p>Device Matrix does not operate a server that receives your readings. There is no crash-reporting or analytics SDK in this build. The only network requests this build makes are Google AdMob and Google UMP, Google Play Billing, the automatic update check to app.binkod.in, and the optional Public IP lookup to ipdata.free after you allow it.</p>
+              </div>
+            </section>
+
+            <section class="legal-card" id="public-ip">
+              <div class="legal-card__head">
+                <span class="legal-card__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+                <h2>Public IP lookup (optional)</h2>
+              </div>
+              <div class="legal-card__body">
+                <p>Public IP lookup is optional and off by default. The app makes no request to ipdata.free until you tap <strong>Allow</strong> in the consent dialog that explains this data flow. No IP data is collected, shown or cached before you allow it.</p>
+                <p>The request goes directly from your phone to ipdata.free, a third-party IP lookup service. No developer server is involved. The service receives your IP address and standard request information such as the request time and app request headers.</p>
+                <p>It returns your public IP address, approximate IP-based location (country, region, city, postal code, approximate coordinates and timezone when available) and network organization details (ASN and ISP or organization when available). The location is approximate and based on the IP address, not GPS or a precise device location.</p>
+                <p>After a successful lookup, the response is cached in the app's private storage for up to 30 minutes so the screen can reuse it without another request. Older saved details are refreshed when you open the screen. The saved response is never included in Android backup and is not sent to the developer.</p>
+                <p>You can tap <strong>Withdraw consent</strong> on the Public IP screen at any time. That turns lookup off, removes the saved response from the phone, stops future requests and ignores any request still in progress. You can allow it again later. The public IP address is masked on screen until you tap <strong>Show</strong>.</p>
+                <p>Service website: <a href="https://ipdata.co/" target="_blank" rel="noopener noreferrer">https://ipdata.co/</a></p>
+              </div>
+            </section>
+
+            <section class="legal-card" id="update-check">
+              <div class="legal-card__head">
+                <span class="legal-card__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                </span>
+                <h2>Automatic update check</h2>
+              </div>
+              <div class="legal-card__body">
+                <p>If a newer version exists, the app shows an app update popup asking you to update the app. The popup can be dismissed and it opens the app's Google Play listing only if you choose to update. Nothing is downloaded or installed outside Google Play. The check never blocks the app, is not retried in a loop, the result is not saved and it runs at most once per app session.</p>
               </div>
             </section>
 
@@ -244,7 +278,7 @@
                 <h2>Your controls and exports</h2>
               </div>
               <div class="legal-card__body">
-                <p>Values that can identify a network or a build are masked by default. Tap a masked value to reveal it briefly; copying is only possible while it is revealed.</p>
+                <p>Values that can identify a network or a build are always masked; the masking cannot be switched off. Tap a masked value to reveal it briefly; copying is only possible while it is revealed.</p>
                 <p>A single <strong>&ldquo;Include sensitive information&rdquo;</strong> switch controls whether identifying values appear in the preview and exports. It is off by default. Review any report before sharing it.</p>
                 <p>The microphone test reads live sound levels only to move a meter. Audio is never recorded, stored or sent anywhere.</p>
               </div>
@@ -258,16 +292,32 @@
                 <h2>Permissions</h2>
               </div>
               <div class="legal-card__body">
+                <p>The app requests only the permissions needed by features that exist in this build. Runtime permissions are requested when you open the matching feature, never at startup. Install-time permissions cannot be denied at runtime; if Android or Google Play services do not provide the related capability, the feature shows <strong>&ldquo;Not available on this device&rdquo;</strong>.</p>
+                <p>Some entries below are added by the libraries the app uses rather than requested by Device Matrix's own code. They are listed too, so this list matches the 21 permissions in the installed app.</p>
                 <ul class="legal-list">
-                  <li><strong>Internet, network state and Wi-Fi state:</strong> used for advertising, Google Play purchase checks and network readings.</li>
-                  <li><strong>Google Play Billing:</strong> used only for the optional Remove Ads purchase and restore. The app never receives your payment details.</li>
-                  <li><strong>Vibration, set alarm, NFC and modify audio settings:</strong> used for haptics, the vibration test, alarm or timer creation, read-only NFC information and the earpiece test.</li>
-                  <li><strong>Location:</strong> requested only when you open Wi-Fi details or the Wi-Fi analyzer, because Android treats Wi-Fi names and nearby-network scans as location data. Precise and approximate location are requested together. The app does not use GPS coordinates as a reading and never switches Wi-Fi on or off or connects to a network.</li>
-                  <li><strong>Bluetooth Connect:</strong> requested only to read whether Bluetooth is on and whether LE is supported. The app does not scan for or connect to Bluetooth devices.</li>
-                  <li><strong>Microphone:</strong> requested only after you start the microphone test and confirm the explanation. You can deny it; the test then shows &ldquo;Not tested&rdquo; and a shortcut to system Settings.</li>
-                  <li><strong>Usage Access:</strong> a special Android access that you choose to grant in Settings. It is used only for the Apps tab's sizes, screen time and permission analysis.</li>
+                  <li><strong>INTERNET.</strong> Access: opens network connections. Feature: Google AdMob ads, Google Play Billing price, purchase, restore and verification checks, the automatic update check to app.binkod.in, and the optional Public IP lookup to ipdata.free after you allow it. Data: ad and purchase requests go to Google; the update check sends standard request data to app.binkod.in; the Public IP lookup sends your IP address to ipdata.free only after you allow it; your device readings are not sent to the developer. Optionality: install-time permission, so there is no runtime prompt; Remove Ads stops ad requests, and Public IP lookup stays off until you allow it and can be withdrawn. If unavailable: prices may show &ldquo;Price unavailable&rdquo;, the update check and Public IP lookup may not work, and ads may not load, while local readings still work.</li>
+                  <li><strong>ACCESS_NETWORK_STATE.</strong> Access: the active connection type and whether a network is available. Feature: connectivity readings, avoiding ad requests while offline, and handling update-check and Public IP lookup failures. Data: local only. Optionality: install-time permission with no runtime prompt. If unavailable: the connection type shows &ldquo;Not available on this device&rdquo; and ads may fail to load.</li>
+                  <li><strong>ACCESS_WIFI_STATE.</strong> Access: Wi-Fi state and Android's scan cache. Feature: Wi-Fi details and the Wi-Fi Analyzer. Data: local only; Android returns the list to this app and nothing is uploaded. Optionality: install-time permission with no runtime prompt. If unavailable: Wi-Fi sections show &ldquo;Not available on this device&rdquo;.</li>
+                  <li><strong>AD_ID.</strong> Access: the Android advertising ID through Google's ads permission. Feature: ads only. Data: sent to Google with ad requests; no other feature reads it. Optionality: you can reset or delete the advertising ID in Android Settings; Remove Ads stops ad requests. If unavailable: ads may be less relevant or may not load, and the rest of the app works.</li>
+                  <li><strong>SET_ALARM.</strong> Access: opens your clock app with a prefilled alarm or timer. Feature: Set alarm and Timer. Data: a local hand-off; Device Matrix stores neither the alarm nor the timer. Optionality: install-time permission; you can still cancel in the clock app. If unavailable: the app says that no clock app could be opened.</li>
+                  <li><strong>VIBRATE.</strong> Access: the vibration motor. Feature: press haptics and the vibration test. Data: local only. Optionality: install-time permission; Android's touch-vibration setting can silence haptics. If unavailable: the test reports that vibration is not available.</li>
+                  <li><strong>NFC.</strong> Access: read-only NFC state and capabilities. Feature: NFC information. Data: local only. Optionality: install-time permission; it only works on devices with NFC hardware. If unavailable: NFC information shows &ldquo;Not available on this device&rdquo;.</li>
+                  <li><strong>MODIFY_AUDIO_SETTINGS.</strong> Access: switches audio routing for the earpiece check. Feature: earpiece test only. Data: local only. Optionality: install-time permission with no runtime prompt. If unavailable: the earpiece test shows &ldquo;Not available on this device&rdquo;.</li>
+                  <li><strong>com.android.vending.BILLING.</strong> Access: Google Play Billing. Feature: loading prices, buying, restoring and verifying Remove Ads. Data: Google Play processes the payment; the app keeps a protected local proof and sends no purchase information to the developer. Optionality: a normal install-time permission and buying is optional. If unavailable, or if no Google account is signed in to Play: the purchase shows &ldquo;Price unavailable&rdquo; and no purchase can start; every feature continues.</li>
+                  <li><strong>ACCESS_FINE_LOCATION.</strong> Access: the precise-location permission Android requires before an app may read the connected Wi-Fi name and scan for nearby networks. Feature: the Wi-Fi name in Connectivity and scanning in the Wi-Fi Analyzer. Data: local only; the app does not use GPS or store or upload your location. Optionality: runtime permission, requested only when you open one of those features. If denied: the Wi-Fi name stays hidden and the analyzer cannot scan; the app offers Grant Permission or Open Settings, and other features keep working.</li>
+                  <li><strong>ACCESS_COARSE_LOCATION.</strong> Access: the approximate-location permission that Android 12 and later offers in the same dialog as precise location. Feature: requested together with precise location for the Wi-Fi name and the Wi-Fi Analyzer; the app does not use GPS or read coordinates. Data: local only; nothing is stored or uploaded. Optionality: runtime permission, requested only when you open one of those features. If only approximate location is granted: Android will not return Wi-Fi names or scan results, the analyzer explains that precise location is needed, and you can switch to Precise in Android Settings.</li>
+                  <li><strong>CHANGE_WIFI_STATE.</strong> Access: asks Android to start a Wi-Fi scan. Feature: the Wi-Fi Analyzer. Data: local only; the scan result stays on the phone, and the app does not switch Wi-Fi on or off or connect to a network. Optionality: install-time permission with no runtime prompt; the analyzer still requires precise location. If unavailable: the analyzer cannot start a scan and says so.</li>
+                  <li><strong>BLUETOOTH_CONNECT.</strong> Access: the Bluetooth on/off state. Feature: the Connectivity reading on Android 12 and later. Data: local only; the app does not scan for, pair with or connect to Bluetooth devices. Optionality: runtime permission, requested only when reading Bluetooth state. If denied: Bluetooth state shows &ldquo;Not available on this device&rdquo;.</li>
+                  <li><strong>RECORD_AUDIO.</strong> Access: microphone levels while the test is open. Feature: the microphone test. Data: the level stays in memory; audio is never recorded to a file, stored or sent. Optionality: runtime permission, requested after an explanation and only when you start the test. If denied: the test shows &ldquo;Not tested&rdquo; and offers a shortcut to Android Settings.</li>
+                  <li><strong>READ_BASIC_PHONE_STATE.</strong> Access: the narrow phone-state permission available on Android 13 and later for the mobile data type (for example 4G or 5G), requested only when you open the SIM card section on the Device screen. Feature: the mobile network type reading. Data: local only; it never exposes IMEI, IMSI, phone number, call logs, SMS or subscription details. Optionality: runtime permission, requested only for that reading; READ_PHONE_STATE stays blocked. If denied: the mobile network type shows &ldquo;Not available on this device&rdquo; and other features keep working.</li>
+                  <li><strong>PACKAGE_USAGE_STATS (Usage Access).</strong> Access: app usage and package-size data through a special Android Settings access. Feature: app sizes, screen time and permission analysis in the Apps tab. Data: local only. Optionality: special access that you grant or revoke in Android Settings; the app does not read contacts, SMS, call logs, camera or private app files. If denied: usage insights show a banner with a Settings shortcut and the rest of the app works.</li>
+                  <li><strong>ACCESS_ADSERVICES_AD_ID.</strong> Access: the Android Privacy Sandbox advertising-ID service declared by Google's Mobile Ads SDK. Feature: ads only; Device Matrix's own code does not call it. Data: handled by Google under its privacy policy. Optionality: install-time permission with no runtime prompt; Remove Ads stops ad requests. If unavailable: ads may not load or may be less relevant, and the rest of the app works.</li>
+                  <li><strong>ACCESS_ADSERVICES_ATTRIBUTION.</strong> Access: the Android Privacy Sandbox attribution service declared by Google's Mobile Ads SDK. Feature: ad measurement and attribution only; Device Matrix's own code does not call it. Data: handled by Google under its privacy policy. Optionality: install-time permission with no runtime prompt; Remove Ads stops ad requests. If unavailable: ad measurement may be limited, and the rest of the app works.</li>
+                  <li><strong>ACCESS_ADSERVICES_TOPICS.</strong> Access: the Android Privacy Sandbox topics service declared by Google's Mobile Ads SDK. Feature: ads only; Device Matrix's own code does not call it. Data: handled by Google under its privacy policy. Optionality: install-time permission with no runtime prompt; Remove Ads stops ad requests. If unavailable: ads may be less relevant or may not load, and the rest of the app works.</li>
+                  <li><strong>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION.</strong> Access: a signature-level permission that React Native declares so only this app can send to its own internal broadcast receivers. Feature: internal app plumbing; it grants no access to your data. Data: none. Optionality: install-time permission with no runtime prompt and nothing for you to turn on. If unavailable: it has no effect on the features you use.</li>
+                  <li><strong>BIND_GET_INSTALL_REFERRER_SERVICE.</strong> Access: a permission used by Google Play's install-referrer library. Feature: it lets that library receive install information from Google Play; Device Matrix does not read that information, has no backend and sends nothing to the developer. Data: handled by Google Play under its privacy policy. Optionality: install-time permission with no runtime prompt. If unavailable: installs still work normally.</li>
                 </ul>
-                <p>The app does not ask for all-package access, phone state, Camera, contacts, SMS, overlay permission or access to the phone's hardware identifiers.</p>
+                <p>The app does not ask for contacts, SMS, call logs, the broader READ_PHONE_STATE permission, camera, overlay, access to all installed packages, or access to shared storage. It does not run a foreground service or wake lock.</p>
               </div>
             </section>
 
@@ -276,14 +326,15 @@
                 <span class="legal-card__icon" aria-hidden="true">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>
                 </span>
-                <h2>Advertising and third-party services</h2>
+                <h2>Advertising and your choices</h2>
               </div>
               <div class="legal-card__body">
-                <p>The app is free and supported by ads served by Google AdMob. To serve ads, Google's Mobile Ads SDK may collect or receive device and app information, approximate location and diagnostics, as described in Google's privacy policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+                <p>The app is free and supported by ads served by Google AdMob. To serve ads, Google's Mobile Ads SDK may collect or receive your device's advertising ID, basic device and app information, approximate location and diagnostics, as described in Google's privacy policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
                 <p>Where required by law, for example in the EEA and the UK, the app asks for your consent through Google's consent form before requesting an ad. You can change or withdraw that choice later. When Google reports that a privacy-options form is required, a <strong>Manage ad choices</strong> button appears in Settings and opens Google's form.</p>
-                <p>A free user may choose to watch a rewarded video for <strong>Generate PDF</strong>. The PDF is generated only after Google confirms the reward; if the video cannot load, is closed early or fails, nothing is exported and the app offers a retry. Remove Ads users skip the video.</p>
-                <p>On a free install, some report actions and the Wi-Fi, App and Permission analyzers and Screen Time may show an interstitial. Remove Ads skips every ad.</p>
+                <p>On a free install, Download PDF and Download JSON each ask for one optional rewarded video. The download runs only after Google confirms the reward. If the video cannot load, is closed early or fails, nothing is downloaded and the app explains that you can try again. Generate PDF, Preview PDF (manual rebuild), Share PDF, Copy report text, Share report text, Download Text and Share JSON show one interstitial and then run the action. The Wi-Fi Analyzer, App Analyzer, Permission Analyzer, Screen Time and Tools hub show at most one interstitial about two seconds after the screen appears. All interstitials share one app-wide minimum gap of 60 seconds. Remove Ads skips every ad.</p>
                 <p>If you buy Remove Ads, the app stops requesting ads and hides the ad-choices button because there are no ads to configure. Android Settings still controls ad personalization for other apps.</p>
+                <p>You can reset or delete your Android advertising ID at any time in Android Settings &rarr; Privacy &rarr; Ads.</p>
+                <p>How Google uses data: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
               </div>
             </section>
 
@@ -333,7 +384,7 @@
                 <p>You choose which report sections to include, whether identifying details are included, and where a report is copied, saved or shared. You are responsible for reviewing a report before sharing it and for the recipients and services you send it to. Do not present Device Matrix readings as certified measurements or as an official diagnosis of another person's device. Keep your device, its screen lock and its Android security updates current.</p>
 
                 <h3>Third-party services</h3>
-                <p>The app uses Google AdMob, Google's consent management form and Google Play Billing. Your use of those services is also subject to Google's applicable terms and privacy policies. Device Matrix depends on Android and Google Play and does not control those platforms, their availability, decisions or policies.</p>
+                <p>The app uses Google AdMob, Google's consent management form and Google Play Billing, an automatic update check to app.binkod.in, and an optional Public IP lookup to ipdata.free that you can allow or withdraw. Your use of Google's services is also subject to Google's applicable terms and privacy policies. Device Matrix depends on Android and Google Play and does not control those platforms, their availability, decisions or policies.</p>
 
                 <h3>Advertising</h3>
                 <p>The free app is supported by advertising served through Google AdMob, with Google's consent form where required. Ads may be unavailable or may fail to load.</p>

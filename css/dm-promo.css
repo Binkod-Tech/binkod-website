@@ -1,10 +1,11 @@
 /* --------------------------------------------------------------------------
    Device Matrix promotion — shared by the root homepage and the Device Matrix
    homepage. js/dm-promo.js injects the floating app icon above the shared
-   scroll-to-top control and the tall, movie-ticket-style popup. The ticket
-   opens by default until the visitor dismisses it from the close button or
-   the install link; both are fixed overlays, so page layout, scrolling and
-   the existing scroll-to-top behaviour stay untouched.
+   scroll-to-top control and the tall, movie-ticket-style popup. On the Device
+   Matrix homepage the ticket opens by default until the visitor dismisses it
+   from the close button or the install link; on the root homepage it stays
+   closed until the icon is clicked. Both are fixed overlays, so page layout,
+   scrolling and the existing scroll-to-top behaviour stay untouched.
    -------------------------------------------------------------------------- */
 .dm-promo-fab,
 .dm-promo {

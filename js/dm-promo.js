@@ -1,9 +1,10 @@
 /* ==========================================================================
    BINKOD TECH — dm-promo.js
    Shared Device Matrix promotion for the root homepage and the Device
-   Matrix homepage: a floating app icon and a ticket popup that opens by
-   default each browser session until dismissed, after which it stays
-   available from the icon. No dependencies.
+   Matrix homepage: a floating app icon and a ticket popup. On the Device
+   Matrix homepage the ticket opens by default each browser session until
+   dismissed; on the root homepage it stays closed by default and opens only
+   when the visitor clicks the icon. No dependencies.
    ========================================================================== */
 (function () {
   'use strict';
@@ -106,7 +107,8 @@
     /* The Device Matrix homepage presents the ticket on a light surface, so
        its logo tile is used there; the root homepage keeps the transparent
        mark designed for the dark ticket. */
-    var promoLogoSrc = document.body.classList.contains('dm-home')
+    var isDeviceMatrixHome = document.body.classList.contains('dm-home');
+    var promoLogoSrc = isDeviceMatrixHome
       ? '/public/assets/device-matrix/logo/logo-mark.png'
       : '/public/assets/device-matrix/logo/dm-logo-transparent.svg';
 
@@ -246,9 +248,11 @@
       });
     }
 
-    /* Each browser session starts with the ticket open. The close button, the
-       install link or Escape closes it; outside clicks do not dismiss it. */
-    if (!hasSeenDeviceMatrixPromo()) {
+    /* Only the Device Matrix homepage starts a browser session with the
+       ticket open. The root homepage keeps it closed by default and the
+       visitor opens it from the floating icon. The close button, the install
+       link or Escape closes it; outside clicks do not dismiss it. */
+    if (isDeviceMatrixHome && !hasSeenDeviceMatrixPromo()) {
       window.setTimeout(function () {
         if (!isOpen && !hasSeenDeviceMatrixPromo()) {
           openPromo(false);
